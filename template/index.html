@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>{{ページタイトル}}</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "游ゴシック", "Yu Gothic", "メイリオ", Meiryo, sans-serif;
+    color: #2b2b2b;
+    background: #f6f4ef;
+    counter-reset: slide;
+  }
+
+  section {
+    position: relative;
+    min-height: 100vh;
+    padding: 100px 12% 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    counter-increment: slide;
+    border-bottom: 1px solid #e3ddd0;
+  }
+
+  section::before {
+    content: "0" counter(slide);
+    position: absolute;
+    top: 48px;
+    right: 12%;
+    font-family: "游明朝", "Yu Mincho", serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #b3261e;
+  }
+  section::after {
+    content: "/ 05";
+    position: absolute;
+    top: 48px;
+    right: calc(12% + 42px);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #d19a95;
+  }
+
+  .label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #b3261e;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .label::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: #b3261e;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+
+  h1, h2 {
+    font-family: "游明朝", "Yu Mincho", serif;
+    color: #6e1414;
+    font-weight: 600;
+  }
+  h1 { font-size: 44px; line-height: 1.6; margin-bottom: 22px; }
+  h2 { font-size: 32px; line-height: 1.6; margin-bottom: 36px; }
+
+  p.sub { font-size: 19px; color: #5c5c5c; line-height: 1.9; }
+
+  ul { list-style: none; max-width: 640px; }
+  ul li {
+    font-size: 20px;
+    line-height: 2.1;
+    padding-left: 22px;
+    position: relative;
+    color: #333;
+  }
+  ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 8px;
+    height: 1px;
+    background: #b3261e;
+  }
+
+  /* 表紙 */
+  .cover {
+    background: linear-gradient(135deg, #3d0c0c 0%, #5c1313 60%, #3d0c0c 100%);
+    color: #f6f4ef;
+    align-items: flex-start;
+    border-bottom: none;
+  }
+  .cover::before, .cover::after { color: #e39a95; }
+  .cover .label { color: #e39a95; }
+  .cover .label::before { background: #e39a95; }
+  .cover h1 {
+    color: #ffffff;
+    font-size: 52px;
+    border-left: 2px solid #e39a95;
+    padding-left: 24px;
+  }
+  .cover .company {
+    margin-top: 44px;
+    font-size: 15px;
+    color: #e0c7c5;
+    letter-spacing: 1px;
+  }
+  .cover .date { margin-top: 10px; font-size: 13px; color: #b98f8c; }
+
+  .logo-badge {
+    display: inline-block;
+    background: #ffffff;
+    padding: 12px 20px;
+    margin-bottom: 36px;
+  }
+  .logo-badge img {
+    display: block;
+    height: 48px;
+    width: auto;
+  }
+
+  table {
+    width: 100%;
+    max-width: 680px;
+    border-collapse: collapse;
+    font-size: 19px;
+    margin-top: 6px;
+  }
+  table th, table td {
+    text-align: left;
+    padding: 18px 18px;
+    border-bottom: 1px solid #e3ddd0;
+  }
+  table th {
+    color: #b3261e;
+    font-weight: normal;
+    width: 36%;
+    letter-spacing: 1px;
+  }
+  table td { color: #222; }
+  table tr:first-child th,
+  table tr:first-child td {
+    border-top: 1px solid #e3ddd0;
+  }
+
+  .highlight {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 18px 26px;
+    background: #ffffff;
+    border-left: 2px solid #b3261e;
+    font-size: 17px;
+    color: #333;
+    box-shadow: 0 6px 20px rgba(27,36,48,0.05);
+  }
+
+  .note {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #8a8a8a;
+  }
+
+  .property-grid {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .property-grid .property-text { flex: 1 1 420px; }
+  .property-grid .property-image { flex: 0 0 220px; }
+
+  /* 最終スライド */
+  .closing {
+    background: linear-gradient(135deg, #3d0c0c 0%, #5c1313 60%, #3d0c0c 100%);
+    color: #f6f4ef;
+    border-bottom: none;
+  }
+  .closing::before, .closing::after { color: #e39a95; }
+  .closing .label { color: #e39a95; }
+  .closing .label::before { background: #e39a95; }
+  .closing h2 {
+    color: #ffffff;
+    border-left: 2px solid #e39a95;
+    padding-left: 24px;
+  }
+  .closing p.sub { color: #e0c7c5; }
+
+  .contact-card {
+    margin-top: 36px;
+    padding: 30px 34px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(227,154,149,0.35);
+    max-width: 420px;
+  }
+  .contact-card .company-name {
+    font-family: "游明朝", "Yu Mincho", serif;
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .contact-card .row {
+    font-size: 14px;
+    color: #e6d5d3;
+    line-height: 2.1;
+    display: flex;
+  }
+  .contact-card .row span.k {
+    width: 72px;
+    color: #c79d9a;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="logo-badge"><img src="assets/logo.png" alt="{{会社名}}"></div>
+  <div class="label">Investment Proposal</div>
+  <h1>{{表紙タイトル}}</h1>
+  <div class="company">{{会社名}}　{{部署名}}</div>
+  <div class="date">{{作成日}}</div>
+</section>
+
+<section>
+  <div class="label">現状の課題</div>
+  <h2>こんなお悩みはありませんか</h2>
+  <ul>
+    <li>{{課題1}}</li>
+    <li>{{課題2}}</li>
+    <li>{{課題3}}</li>
+    <li>{{課題4}}</li>
+  </ul>
+</section>
+
+<section>
+  <div class="label">ご提案物件</div>
+  <h2>{{物件名}}</h2>
+  <div class="property-grid">
+    <div class="property-text">
+      <table>
+        <tr><th>所在地</th><td>{{所在地}}</td></tr>
+        <tr><th>最寄駅</th><td>{{最寄駅}}</td></tr>
+        <tr><th>築年数</th><td>{{築年数}}</td></tr>
+        <tr><th>専有面積</th><td>{{専有面積}}</td></tr>
+        <tr><th>価格</th><td>{{価格}}</td></tr>
+      </table>
+      <div class="highlight">{{物件アピール文}}</div>
+    </div>
+    <div class="property-image">
+      <img src="images/{{物件写真ファイル名}}" alt="{{物件名}}外観" style="width:100%; display:block;">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="label">投資分析</div>
+  <h2>収益性・資金計画シミュレーション</h2>
+  <table>
+    <tr><th>表面利回り</th><td>{{表面利回り}}</td></tr>
+    <tr><th>実質利回り</th><td>{{実質利回り}}</td></tr>
+    <tr><th>NOI（純営業収益）</th><td>{{NOI}}</td></tr>
+    <tr><th>年間キャッシュフロー</th><td>{{年間キャッシュフロー}}</td></tr>
+    <tr><th>自己資金</th><td>{{自己資金}}</td></tr>
+    <tr><th>自己資金回収期間</th><td>{{自己資金回収期間}}</td></tr>
+  </table>
+  <div class="highlight">減価償却による節税効果を加味すると、実質的な投資回収は早まります</div>
+  <p class="note">※表面利回り＝年間家賃収入÷物件価格、実質利回り＝NOI÷物件価格として試算。デッドクロス発生時期は融資条件により変動するため個別にシミュレーションいたします。</p>
+</section>
+
+<section class="closing">
+  <div class="label">Next Step</div>
+  <h2>まずはお気軽にご相談ください</h2>
+  <p class="sub">物件資料のご郵送、収支シミュレーションの個別作成も承っております。</p>
+  <div class="contact-card">
+    <div class="company-name">{{会社名}}</div>
+    <div class="row"><span class="k">担当</span>{{担当者名}}</div>
+    <div class="row"><span class="k">電話</span>{{電話番号}}</div>
+    <div class="row"><span class="k">MAIL</span>{{メールアドレス}}</div>
+  </div>
+</section>
+
+</body>
+</html>
